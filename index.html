@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pengenalan Robotika</title>
+    <meta
+      name="claude:search"
+      content="Website pembelajaran interaktif tentang pengenalan robotika: pengertian robot, komponen utama, dan lima jenis robot (mobil, jaringan, manipulator, humanoid, flying). Pembaca berpindah antar bab lewat sidebar dengan indikator progres, dan mengerjakan tugas praktikum berupa studi kasus robot pengantar barang berbasis ESP32. Tampilan modul e-learning bersih dengan aksen hijau toska."
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --sf: #fff;
+        --tx: #0f172a;
+        --mu: #475569;
+        --bd: #e2e8f0;
+        --ac: #0d9488;
+        --on: #fff;
+        --acs: #ccfbf1;
+        --nt: #f0fdfa;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0b1120;
+          --sf: #111827;
+          --tx: #e2e8f0;
+          --mu: #94a3b8;
+          --bd: #1e293b;
+          --ac: #2dd4bf;
+          --on: #042f2e;
+          --acs: #134e4a;
+          --nt: #0f2a2a;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b1120;
+        --sf: #111827;
+        --tx: #e2e8f0;
+        --mu: #94a3b8;
+        --bd: #1e293b;
+        --ac: #2dd4bf;
+        --on: #042f2e;
+        --acs: #134e4a;
+        --nt: #0f2a2a;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        background: var(--bg);
+        color: var(--tx);
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        z-index: 10;
+        background: var(--sf);
+      }
+      .hdr {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: var(--sf);
+        border-bottom: 1px solid var(--bd);
+      }
+      .side {
+        background: var(--sf);
+        border-right: 1px solid var(--bd);
+        padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+      }
+      .eb {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ac);
+      }
+      .h2 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1.25;
+        margin: 0.25rem 0 1rem;
+      }
+      .h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 1.5rem 0 0.5rem;
+      }
+      .txt {
+        color: var(--mu);
+        line-height: 1.8;
+        margin-bottom: 0.75rem;
+      }
+      .steps {
+        list-style: decimal;
+        padding-left: 1.4rem;
+        color: var(--mu);
+        line-height: 1.8;
+      }
+      .steps li {
+        margin: 0.2rem 0;
+      }
+      .note {
+        margin-top: 1.5rem;
+        padding: 1rem 1.1rem;
+        border-left: 4px solid var(--ac);
+        background: var(--nt);
+        border-radius: 0.5rem;
+        line-height: 1.7;
+      }
+      .navb {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        text-align: left;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--mu);
+      }
+      .navb:hover {
+        background: var(--bd);
+      }
+      .navb[aria-current="true"] {
+        background: var(--acs);
+        color: var(--tx);
+        font-weight: 600;
+      }
+      .btn {
+        padding: 0.6rem 1.1rem;
+        border-radius: 0.6rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .btn-p {
+        background: var(--ac);
+        color: var(--on);
+      }
+      .btn-o {
+        border: 1px solid var(--bd);
+        color: var(--tx);
+      }
+      .card {
+        background: var(--sf);
+        border: 1px solid var(--bd);
+        border-radius: 0.75rem;
+        padding: 1rem;
+      }
+      .chip {
+        display: inline-block;
+        padding: 0.35rem 0.75rem;
+        margin: 0.2rem;
+        border-radius: 999px;
+        background: var(--acs);
+        font-size: 0.85rem;
+      }
+      .tbl {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 480px;
+      }
+      th,
+      td {
+        border: 1px solid var(--bd);
+        padding: 0.6rem 0.8rem;
+        text-align: left;
+      }
+      th {
+        background: var(--nt);
+      }
+      details {
+        border: 1px solid var(--bd);
+        border-radius: 0.6rem;
+        padding: 0.75rem 1rem;
+        margin: 0.6rem 0;
+        background: var(--sf);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        color: var(--mu);
+        margin-top: 0.5rem;
+        line-height: 1.7;
+      }
+      textarea {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 0.6rem;
+        border: 1px solid var(--bd);
+        border-radius: 0.5rem;
+        background: var(--bg);
+        color: var(--tx);
+      }
+      .bar {
+        background: var(--bd);
+      }
+      .fill {
+        background: var(--ac);
+      }
+      #pager {
+        border-color: var(--bd);
+      }
+      .ic {
+        width: 1.4rem;
+        height: 1.4rem;
+        color: var(--ac);
+        flex-shrink: 0;
+      }
+      .ics {
+        width: 1.1rem;
+        height: 1.1rem;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hdr lg:hidden flex items-center gap-3 px-4 h-14">
+      <button
+        id="menuBtn"
+        aria-expanded="false"
+        aria-label="Buka menu"
+        class="btn btn-o py-1 px-2"
+      >
+        <i data-lucide="menu" class="ics"></i>
+      </button>
+      <span class="font-bold">Pengenalan Robotika</span>
+    </header>
+    <div class="lg:flex">
+      <aside
+        id="side"
+        class="side fixed lg:sticky top-0 left-0 z-40 h-full lg:h-screen w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform overflow-y-auto px-4 pb-6"
+      >
+        <button data-go="home" class="text-left mb-4">
+          <div class="eb">Modul</div>
+          <div class="font-extrabold text-lg flex items-center gap-2">
+            <i data-lucide="bot" class="ic"></i>Pengenalan Robotika
+          </div>
+        </button>
+        <div class="flex justify-between text-xs mb-1" style="color: var(--mu)">
+          <span>Progres belajar</span><span id="pTxt">0%</span>
+        </div>
+        <div class="bar h-2 rounded-full mb-5">
+          <div
+            id="pBar"
+            class="fill h-2 rounded-full transition-all"
+            style="width: 0"
+          ></div>
+        </div>
+        <nav id="nav" class="space-y-1"></nav>
+      </aside>
+      <main
+        class="flex-1 min-w-0 w-full px-5 py-8 sm:px-8 lg:px-10 xl:px-14 2xl:px-16"
+      >
+        <section id="home" data-title="Beranda">
+          <div class="eb">Materi Pembelajaran</div>
+          <h1 class="h2" style="font-size: 2.2rem">Pengenalan Robotika</h1>
+          <p class="txt">
+            Pelajari dasar-dasar robotika: apa itu robot, komponen penyusunnya,
+            lima jenis robot beserta penerapannya, hingga tugas praktikum
+            menganalisis robot pengantar barang.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-3 my-6">
+            <div class="card">
+              <i data-lucide="book-open" class="ic"></i>
+              <div class="font-semibold mt-1">Konsep Dasar</div>
+              <p class="text-sm" style="color: var(--mu)">
+                Pengertian, komponen, manfaat
+              </p>
+            </div>
+            <div class="card">
+              <i data-lucide="bot" class="ic"></i>
+              <div class="font-semibold mt-1">5 Jenis Robot</div>
+              <p class="text-sm" style="color: var(--mu)">
+                Mobil hingga flying robot
+              </p>
+            </div>
+            <div class="card">
+              <i data-lucide="clipboard-check" class="ic"></i>
+              <div class="font-semibold mt-1">Tugas Praktikum</div>
+              <p class="text-sm" style="color: var(--mu)">
+                Studi kasus robot pengantar barang
+              </p>
+            </div>
+          </div>
+          <button class="btn btn-p" data-go="pengertian">Mulai Belajar</button>
+        </section>
+
+        <section id="pengertian" data-title="Pengertian Robotika" hidden>
+          <h2 class="h2">Robotika dan Robot</h2>
+          <h3 class="h3">Pengertian Robotika</h3>
+          <p class="txt">
+            Robotika adalah bidang ilmu pengetahuan dan teknologi yang
+            mempelajari perancangan, pembuatan, pemrograman, serta pengoperasian
+            robot agar dapat membantu manusia dalam melakukan berbagai
+            pekerjaan.
+          </p>
+          <p class="txt">
+            Robotika merupakan gabungan dari mekanika, elektronika, pemrograman,
+            dan kecerdasan buatan (Artificial Intelligence).
+          </p>
+          <h3 class="h3">Pengertian Robot</h3>
+          <p class="txt">
+            Robot adalah mesin atau perangkat elektromekanis yang dirancang
+            untuk menjalankan tugas tertentu secara otomatis atau berdasarkan
+            perintah manusia.
+          </p>
+        </section>
+
+        <section id="komponen" data-title="Komponen Utama Robot" hidden>
+          <h2 class="h2">Komponen Utama Robot</h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="card">
+              <b class="flex items-center gap-2"
+                ><i data-lucide="radar" class="ic"></i>Sensor</b
+              >
+              <p class="txt mt-1 mb-0">
+                Mendeteksi kondisi lingkungan seperti jarak, cahaya, suhu, dan
+                gerakan.
+              </p>
+            </div>
+            <div class="card">
+              <b class="flex items-center gap-2"
+                ><i data-lucide="cpu" class="ic"></i>Mikrokontroler</b
+              >
+              <p class="txt mt-1 mb-0">
+                Memproses informasi dan mengendalikan robot.
+              </p>
+            </div>
+            <div class="card">
+              <b class="flex items-center gap-2"
+                ><i data-lucide="cog" class="ic"></i>Aktuator</b
+              >
+              <p class="txt mt-1 mb-0">
+                Menghasilkan gerakan, seperti motor DC dan servo.
+              </p>
+            </div>
+            <div class="card">
+              <b class="flex items-center gap-2"
+                ><i data-lucide="battery-charging" class="ic"></i>Sumber Daya</b
+              >
+              <p class="txt mt-1 mb-0">Menyediakan energi listrik.</p>
+            </div>
+            <div class="card sm:col-span-2">
+              <b class="flex items-center gap-2"
+                ><i data-lucide="code" class="ic"></i>Program</b
+              >
+              <p class="txt mt-1 mb-0">
+                Mengatur instruksi dan cara kerja robot.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="manfaat" data-title="Tujuan dan Manfaat" hidden>
+          <h2 class="h2">Tujuan dan Manfaat Robotika</h2>
+          <ol class="steps">
+            <li>Membantu pekerjaan manusia.</li>
+            <li>Meningkatkan efisiensi dan produktivitas.</li>
+            <li>Mengurangi risiko pekerjaan berbahaya.</li>
+            <li>Meningkatkan ketelitian.</li>
+            <li>Mengembangkan teknologi otomatisasi.</li>
+            <li>
+              Membantu perkembangan industri, pendidikan, kesehatan, dan
+              transportasi.
+            </li>
+          </ol>
+        </section>
+
+        <section id="mobil" data-title="Robot Mobil" hidden>
+          <h2 class="h2">Robot Mobil (Mobile Robot)</h2>
+          <p class="txt">
+            Robot mobil adalah robot yang memiliki kemampuan berpindah tempat
+            dari satu lokasi ke lokasi lainnya secara mandiri atau berdasarkan
+            perintah manusia.
+          </p>
+          <h3 class="h3">Ciri-ciri</h3>
+          <ol class="steps">
+            <li>Dapat berpindah tempat.</li>
+            <li>Menggunakan roda, kaki, atau sistem penggerak lainnya.</li>
+            <li>Dapat dilengkapi sensor.</li>
+            <li>Dapat dikendalikan secara manual maupun otomatis.</li>
+          </ol>
+          <h3 class="h3">Contoh</h3>
+          <div>
+            <span class="chip">Robot Line Follower</span
+            ><span class="chip">Robot Avoider</span
+            ><span class="chip">Robot pemadam api</span
+            ><span class="chip">Robot pengantar barang</span
+            ><span class="chip">Robot penjelajah</span>
+          </div>
+          <div class="note">
+            <strong>Penerapan.</strong> Digunakan dalam transportasi,
+            pergudangan, industri, eksplorasi, dan pendidikan.
+          </div>
+        </section>
+
+        <section id="jaringan" data-title="Robot Jaringan" hidden>
+          <h2 class="h2">Robot Jaringan (Networked Robot)</h2>
+          <p class="txt">
+            Robot jaringan adalah robot yang dapat berkomunikasi dan
+            dikendalikan melalui jaringan seperti Wi-Fi, Bluetooth, internet,
+            atau jaringan komputer.
+          </p>
+          <h3 class="h3">Ciri-ciri</h3>
+          <ol class="steps">
+            <li>Memiliki kemampuan komunikasi melalui jaringan.</li>
+            <li>Dapat dikendalikan dari jarak jauh.</li>
+            <li>Dapat mengirim dan menerima data.</li>
+            <li>Dapat terhubung dengan komputer, smartphone, atau server.</li>
+          </ol>
+          <h3 class="h3">Contoh</h3>
+          <div>
+            <span class="chip">Robot kendali Wi-Fi</span
+            ><span class="chip">Robot pengawas jarak jauh</span
+            ><span class="chip">Robot telepresence</span
+            ><span class="chip">Robot IoT berbasis ESP32/ESP8266</span>
+          </div>
+          <div class="note">
+            <strong>Penerapan.</strong> Digunakan untuk pengawasan, keamanan,
+            pemantauan lingkungan, teleoperasi, dan otomatisasi berbasis IoT.
+          </div>
+        </section>
+
+        <section id="manipulator" data-title="Robot Manipulator" hidden>
+          <h2 class="h2">Robot Manipulator</h2>
+          <p class="txt">
+            Robot manipulator adalah robot yang memiliki struktur mekanis berupa
+            lengan atau rangkaian sendi untuk memindahkan, mengambil,
+            mengangkat, atau memanipulasi objek.
+          </p>
+          <h3 class="h3">Ciri-ciri</h3>
+          <ol class="steps">
+            <li>Memiliki lengan mekanis.</li>
+            <li>Memiliki beberapa sendi atau derajat kebebasan (DOF).</li>
+            <li>Dapat melakukan gerakan presisi.</li>
+            <li>Dapat menggunakan gripper atau penjepit.</li>
+          </ol>
+          <h3 class="h3">Contoh</h3>
+          <div>
+            <span class="chip">Robot lengan industri</span
+            ><span class="chip">Robot pemindah barang</span
+            ><span class="chip">Robot pengelasan</span
+            ><span class="chip">Robot pengecatan otomatis</span
+            ><span class="chip">Robot Pick and Place</span>
+          </div>
+          <div class="note">
+            <strong>Penerapan.</strong> Digunakan dalam manufaktur, perakitan
+            kendaraan, pengemasan produk, laboratorium, dan kesehatan.
+          </div>
+        </section>
+
+        <section id="humanoid" data-title="Robot Humanoid" hidden>
+          <h2 class="h2">Robot Humanoid</h2>
+          <p class="txt">
+            Robot humanoid adalah robot yang dirancang menyerupai bentuk dan
+            karakteristik tubuh manusia, seperti kepala, badan, tangan, dan
+            kaki.
+          </p>
+          <h3 class="h3">Ciri-ciri</h3>
+          <ol class="steps">
+            <li>Memiliki bentuk menyerupai manusia.</li>
+            <li>Dapat memiliki kemampuan berjalan dan bergerak.</li>
+            <li>Dapat dilengkapi kamera dan sensor suara.</li>
+            <li>Dapat diprogram untuk berinteraksi dengan manusia.</li>
+          </ol>
+          <h3 class="h3">Contoh</h3>
+          <div>
+            <span class="chip">ASIMO</span><span class="chip">Sophia</span
+            ><span class="chip">Atlas</span><span class="chip">Pepper</span>
+          </div>
+          <div class="note">
+            <strong>Penerapan.</strong> Digunakan dalam pendidikan, penelitian,
+            pelayanan, hiburan, dan pengembangan kecerdasan buatan.
+          </div>
+        </section>
+
+        <section id="flying" data-title="Robot Flying" hidden>
+          <h2 class="h2">Robot Flying (Flying Robot)</h2>
+          <p class="txt">
+            Flying robot adalah robot yang memiliki kemampuan terbang dan
+            bergerak di udara. Robot jenis ini umumnya dikenal sebagai robot
+            udara atau Unmanned Aerial Vehicle (UAV).
+          </p>
+          <h3 class="h3">Ciri-ciri</h3>
+          <ol class="steps">
+            <li>Dapat bergerak dan terbang di udara.</li>
+            <li>Menggunakan baling-baling atau sistem penggerak lainnya.</li>
+            <li>Dapat dilengkapi GPS dan sensor.</li>
+            <li>Dapat dikendalikan secara manual maupun otomatis.</li>
+          </ol>
+          <h3 class="h3">Contoh</h3>
+          <div>
+            <span class="chip">Quadcopter</span
+            ><span class="chip">Drone kamera</span
+            ><span class="chip">Drone pemetaan</span
+            ><span class="chip">Drone pertanian</span
+            ><span class="chip">Fixed-Wing UAV</span>
+          </div>
+          <div class="note">
+            <strong>Penerapan.</strong> Digunakan dalam fotografi udara,
+            pemetaan wilayah, pemantauan pertanian, pencarian dan penyelamatan,
+            serta pengawasan lingkungan.
+          </div>
+        </section>
+
+        <section
+          id="perbandingan"
+          data-title="Perbandingan dan Kesimpulan"
+          hidden
+        >
+          <h2 class="h2">Perbandingan Jenis Robot</h2>
+          <div class="tbl">
+            <table>
+              <tr>
+                <th>Jenis Robot</th>
+                <th>Karakteristik Utama</th>
+                <th>Contoh</th>
+              </tr>
+              <tr>
+                <td>Robot Mobil</td>
+                <td>Dapat berpindah tempat</td>
+                <td>Line Follower</td>
+              </tr>
+              <tr>
+                <td>Robot Jaringan</td>
+                <td>Terhubung melalui jaringan komunikasi</td>
+                <td>Robot Wi-Fi</td>
+              </tr>
+              <tr>
+                <td>Robot Manipulator</td>
+                <td>Memiliki lengan mekanis</td>
+                <td>Robotic Arm</td>
+              </tr>
+              <tr>
+                <td>Robot Humanoid</td>
+                <td>Menyerupai manusia</td>
+                <td>ASIMO</td>
+              </tr>
+              <tr>
+                <td>Robot Flying</td>
+                <td>Dapat terbang di udara</td>
+                <td>Drone</td>
+              </tr>
+            </table>
+          </div>
+          <h3 class="h3">Kesimpulan</h3>
+          <p class="txt">
+            Robotika merupakan bidang teknologi yang menggabungkan mekanika,
+            elektronika, dan pemrograman untuk menciptakan mesin yang dapat
+            membantu pekerjaan manusia.
+          </p>
+          <p class="txt">
+            Setiap jenis robot memiliki karakteristik dan fungsi yang berbeda.
+            Robot mobil digunakan untuk berpindah tempat, robot jaringan untuk
+            komunikasi dan kendali jarak jauh, robot manipulator untuk
+            memanipulasi objek, robot humanoid untuk meniru karakteristik
+            manusia, sedangkan robot flying digunakan untuk menjalankan tugas di
+            udara.
+          </p>
+        </section>
+
+        <section id="tugas" data-title="Tugas Praktikum" hidden>
+          <h2 class="h2">
+            Tugas Praktikum: Robot Pengantar Barang Berbasis ESP32
+          </h2>
+          <h3 class="h3 flex items-center gap-2">
+            <i data-lucide="package" class="ics" style="color: var(--ac)"></i
+            >Studi kasus
+          </h3>
+          <p class="txt">
+            Sebuah gudang ingin menggunakan robot untuk mengantarkan barang dari
+            rak penyimpanan ke area pengemasan. Robot bergerak di lantai gudang
+            dan dapat dipantau serta dikendalikan petugas dari smartphone.
+          </p>
+          <p class="txt">Sistem harus memiliki kemampuan:</p>
+          <ol class="steps">
+            <li>
+              Bergerak berpindah tempat mengikuti jalur yang telah ditentukan.
+            </li>
+            <li>
+              Mendeteksi halangan di depan robot menggunakan sensor jarak.
+            </li>
+            <li>Berhenti secara otomatis ketika terdapat halangan.</li>
+            <li>
+              Dikendalikan dari jarak jauh melalui smartphone menggunakan Wi-Fi.
+            </li>
+            <li>Mengirimkan informasi status robot kepada petugas.</li>
+          </ol>
+          <h3 class="h3">Pertanyaan tugas</h3>
+          <ol class="steps">
+            <li>
+              Identifikasi komponen utama robot (sensor, mikrokontroler,
+              aktuator, sumber daya, dan program) yang dibutuhkan.
+            </li>
+            <li>Jelaskan fungsi masing-masing komponen.</li>
+            <li>
+              Tentukan klasifikasi robot tersebut berdasarkan materi, dan
+              jelaskan alasannya.
+            </li>
+            <li>Gambarkan diagram blok sistem.</li>
+            <li>
+              Jelaskan alur kerja robot mulai dari sensor, mikrokontroler,
+              hingga aktuator.
+            </li>
+            <li>
+              Jelaskan tujuan dan manfaat penggunaan robot ini bagi gudang.
+            </li>
+            <li>
+              Buatlah flowchart cara kerja robot ketika mendeteksi halangan.
+            </li>
+          </ol>
+          <div class="note">
+            <strong>Tujuan Pembelajaran.</strong> Mahasiswa mampu menerapkan
+            konsep dasar robotika dengan mengidentifikasi komponen robot,
+            menentukan klasifikasi robot, serta menjelaskan hubungan antara
+            sensor, mikrokontroler, aktuator, dan program dalam sebuah sistem
+            nyata.
+          </div>
+        </section>
+
+        <div
+          id="pager"
+          class="mt-12 pt-6 border-t flex justify-between gap-3"
+        ></div>
+      </main>
+    </div>
+    <div
+      id="scrim"
+      class="fixed inset-0 z-30 bg-black/40 hidden lg:hidden"
+    ></div>
+
+    <script>
+      const secs = [...document.querySelectorAll("main section")];
+      const ids = secs.map((s) => s.id);
+      const nav = document.getElementById("nav");
+      const side = document.getElementById("side");
+      const scrim = document.getElementById("scrim");
+      let visited = new Set();
+      try {
+        visited = new Set(
+          JSON.parse(localStorage.getItem("rb-visited") || "[]"),
+        );
+      } catch (e) {}
+
+      secs.slice(1).forEach((s, i) => {
+        const b = document.createElement("button");
+        b.className = "navb";
+        b.dataset.id = s.id;
+        b.innerHTML =
+          '<span class="w-5 text-xs tabular-nums opacity-70">' +
+          (i + 1) +
+          '</span><span class="flex-1">' +
+          s.dataset.title +
+          '</span><span class="tick text-emerald-500 text-xs"></span>';
+        b.onclick = () => go(s.id);
+        nav.appendChild(b);
+      });
+
+      function progress() {
+        const n = ids.slice(1).filter((id) => visited.has(id)).length;
+        const pct = Math.round((n / (ids.length - 1)) * 100);
+        document.getElementById("pBar").style.width = pct + "%";
+        document.getElementById("pTxt").textContent = pct + "%";
+        nav
+          .querySelectorAll(".navb")
+          .forEach(
+            (b) =>
+              (b.querySelector(".tick").textContent = visited.has(b.dataset.id)
+                ? "✓"
+                : ""),
+          );
+      }
+
+      function show(id) {
+        if (!ids.includes(id)) id = "home";
+        secs.forEach((s) => (s.hidden = s.id !== id));
+        nav
+          .querySelectorAll(".navb")
+          .forEach((b) => b.setAttribute("aria-current", b.dataset.id === id));
+        if (id !== "home") {
+          visited.add(id);
+          try {
+            localStorage.setItem("rb-visited", JSON.stringify([...visited]));
+          } catch (e) {}
+        }
+        progress();
+        const i = ids.indexOf(id),
+          p = document.getElementById("pager");
+        const prev = ids[i - 1],
+          next = ids[i + 1];
+        p.innerHTML =
+          (prev
+            ? '<button class="btn btn-o" data-go="' +
+              prev +
+              '">Sebelumnya</button>'
+            : "<span></span>") +
+          (next
+            ? '<button class="btn btn-p" data-go="' +
+              next +
+              '">Berikutnya</button>'
+            : "<span></span>");
+        closeMenu();
+        window.scrollTo(0, 0);
+      }
+      function go(id) {
+        if (location.hash === "#" + id) show(id);
+        else location.hash = id;
+      }
+      window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+      document.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-go]");
+        if (t) go(t.dataset.go);
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      function closeMenu() {
+        side.classList.add("-translate-x-full");
+        scrim.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+      menuBtn.onclick = () => {
+        side.classList.remove("-translate-x-full");
+        scrim.classList.remove("hidden");
+        menuBtn.setAttribute("aria-expanded", "true");
+      };
+      scrim.onclick = closeMenu;
+
+      try {
+        lucide.createIcons();
+      } catch (e) {}
+      show(location.hash.slice(1));
+    </script>
+  </body>
+</html>
